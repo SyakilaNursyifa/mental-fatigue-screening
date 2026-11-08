@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Jika Anda menggunakan desain, kode, atau dokumentasi ini, mohon sitasi sebagai berikut."
+title: "Perangkat Skrining Mental Fatigue Berbasis Multimodal Biosignal dengan Desain Hand-Placement Portabel"
+type: software
+version: 0.0.1
+date-released: 2026-11-08
+license: MIT
+repository-code: "https://github.com/SyakilaNursyifa/mental-fatigue-screening"
+keywords:
+  - mental fatigue
+  - biosignal
+  - photoplethysmography
+  - galvanic skin response
+  - ESP32
+  - random forest
+authors:
+  - given-names: Rifdah Dwi
+    family-names: Nabillah
+    affiliation: "Program Studi Teknik Biomedis, Institut Teknologi Sumatera"
+  - given-names: Syakila
+    family-names: Nursyifa
+    affiliation: "Program Studi Teknik Biomedis, Institut Teknologi Sumatera"

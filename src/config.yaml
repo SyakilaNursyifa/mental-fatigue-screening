@@ -1,0 +1,40 @@
+# Konfigurasi pipeline Python. Path relatif dihitung dari akar repositori.
+
+acquisition:
+  fs_gsr: 20            # Hz, sesuai GSR_PERIOD_MS = 50 di firmware
+  fs_temp: 1            # Hz
+  ppg_invert: true      # PPG reflektif MAX30102: denyut tampak sebagai lembah pada IR mentah
+
+features:
+  window_s: 5           # desain awal: window 5 detik
+  step_s: 5             # = window_s -> tanpa tumpang-tindih
+  min_beats: 3          # window dengan denyut < min_beats -> fitur HRV dikosongkan
+  ppg_band_hz: [0.5, 4.0]
+  gsr_lowpass_hz: 1.0
+  scr_min_amplitude_us: 0.05
+  # Koefisien konduktansi [uS] = c0 + c1*mV + c2*mV^2 (dari src/calibration_report.py).
+  # Selama masih [0, 0, 0], fitur GSR dihitung dalam mV mentah.
+  gsr_coeffs: [0.0, 0.0, 0.0]
+
+labels:
+  baseline_phase: baseline
+  post_phase: post
+  vas_delta_threshold: 10   # [ISI: tetapkan bersama pembimbing] kenaikan VAS (0–100 mm) untuk label lelah = 1
+
+model:
+  features: [hr_mean, sdnn_ms, rmssd_ms, scl_mean, scl_slope, scr_count, temp_mean, temp_slope]
+  normalization: zscore     # zscore | delta | none  (terhadap baseline personal)
+  random_state: 42
+
+targets:                    # kriteria keberhasilan (slide UTS PSB II)
+  accuracy: 0.70
+  f1: 0.70
+
+calibration:                # kriteria keberhasilan kalibrasi & uji (Tabel standar pembanding)
+  hr_mae_bpm: 5
+  hr_mape_pct: 10
+  temp_max_abs_c: 0.5
+  gsr_error_pct: 10
+  gsr_r2: 0.95
+  response_time_s: 5
+  repeatability_cv_pct: 5

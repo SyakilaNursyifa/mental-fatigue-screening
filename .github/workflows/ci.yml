@@ -1,0 +1,21 @@
+name: Uji otomatis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pasang dependensi
+        run: pip install numpy scipy pandas scikit-learn matplotlib pyyaml pytest
+      - name: Uji pipeline
+        run: pytest -q tests/unit
+      - name: Cek sintaks skrip
+        run: python -m py_compile src/*.py src/mfscreen/*.py

@@ -1,0 +1,9 @@
+# Python 3.10–3.13
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7
+pyyaml>=6.0
+pyserial>=3.5      # hanya untuk src/serial_logger.py
+pytest>=7.4

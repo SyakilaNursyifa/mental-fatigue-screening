@@ -1,0 +1,47 @@
+# ===== Data responden (privasi) — hapus baris ini HANYA bila repo privat / persetujuan mengizinkan =====
+data/raw/**/*.log
+data/processed/*
+!data/processed/.gitkeep
+
+# ===== Dataset eksternal (unduh sendiri) =====
+data/external/*
+!data/external/README.md
+!data/external/.gitkeep
+
+# ===== Dokumen dengan data pribadi (tanda tangan, NIP/NIM, persetujuan responden, nota) =====
+**/*persetujuan*
+**/*consent*
+**/*nota*
+**/*kwitansi*
+
+# ===== KiCad: berkas sementara & cadangan otomatis =====
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+_autosave-*
+
+# ===== Arduino / PlatformIO =====
+build/
+.pio/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Sistem operasi & editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ===== Rahasia =====
+.env
+*.key

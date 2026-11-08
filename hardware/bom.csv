@@ -1,0 +1,18 @@
+no,komponen,fungsi,antarmuka,jumlah,harga_rencana_rp,harga_realisasi_rp,status,catatan
+1,ESP32 DevKit V1,Mikrokontroler utama,-,1,120000,,dipakai,
+2,MAX30102,Sensor PPG (HR & HRV),I2C 0x57,1,85000,,dipakai,
+3,MLX90614,Sensor suhu kulit inframerah,I2C 0x5A,1,,,dipakai,Menggantikan LM35/DS18B20 (rencana Rp40.000) pada BM400
+4,Modul GSR,Pengondisi sinyal konduktansi kulit,Analog ADC1,1,70000,,dipakai,
+5,Elektroda GSR plat logam,Kontak kulit untuk GSR,-,2,10000,0,dipakai,
+6,Layar Nextion HMI [ISI tipe/ukuran],Antarmuka pengguna,UART2,1,,,dipakai,Menggantikan TFT LCD 2.4in SPI (rencana Rp130.000)
+7,TP4056 + proteksi,Pengisi daya baterai & keluaran 5 V,-,1,20000,,dipakai,
+8,Baterai Li-ion 18650 + holder,Sumber daya portabel,-,2,40000,,dipakai,Dipasang paralel
+9,Resistor/kapasitor/konektor socket,Pasif & konektor modular,-,1 set,15000,,dipakai,Tambah kapasitor bulk di jalur 5 V
+10,PCB (fabrikasi dari KiCad),Papan rangkaian modular,-,1,20000,,rencana,BM400: PCB bolong
+11,Kabel jumper,Rangkaian uji breadboard,-,1 set,20000,,dipakai,
+12,Casing 3D print,Rumah perangkat hand-placement,-,1,120000,120000,dipakai,
+13,Solder dan timah,Perakitan,-,1,50000,50000,dipakai,
+14,Modul MicroSD,Penyimpanan data lokal,SPI,1,15000,15000,opsional,
+15,Kartu MicroSD,Penyimpanan data lokal,-,1,70000,,opsional,
+16,Resistor presisi 1% (100k/220k/470k/1M/2.2M),Kalibrasi GSR,-,5,,,rencana,Untuk tests/kalibrasi/gsr_resistor.csv
+-,Step-up MT3608,(dihapus),-,0,15000,0,dihapus,Tidak diperlukan karena TP4056 menyediakan 5 V
